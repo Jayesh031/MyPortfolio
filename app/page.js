@@ -7,7 +7,7 @@ const page = () => {
     <>
       <Navbar/>
       <section id='home'>
-      <HeroSection/>
+        <HeroSection/>
       </section>
     </>
   )

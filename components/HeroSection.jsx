@@ -2,7 +2,7 @@
 'use client'
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Code, Globe, Cpu, Database, Braces, Terminal, Server, Cloud, Lock, LineChart, Palette, BarChart, Monitor } from 'lucide-react';
+import { Code, Globe, Cpu, Database, Braces, Terminal, Server, Cloud, Lock, LineChart, Palette, BarChart, Monitor, GitBranch, Settings, Shield, Zap, Coffee, FileText, WifiIcon, Layers, Github, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 
 export default function HeroSection() {
@@ -30,6 +30,7 @@ export default function HeroSection() {
         { icon: <Server />, text: "Network Infrastructure" },
     ];
 
+    // Enhanced tech icon set with more options
     const techIcons = [
         { icon: <Code size={32} />, color: "from-blue-300/20 to-blue-400/20" },
         { icon: <Braces size={32} />, color: "from-purple-300/20 to-purple-400/20" },
@@ -39,10 +40,21 @@ export default function HeroSection() {
         { icon: <Cloud size={32} />, color: "from-sky-300/20 to-sky-400/20" },
         { icon: <LineChart size={32} />, color: "from-red-300/20 to-red-400/20" },
         { icon: <Lock size={32} />, color: "from-yellow-300/20 to-yellow-400/20" },
+        { icon: <GitBranch size={32} />, color: "from-emerald-300/20 to-emerald-400/20" },
+        { icon: <Settings size={32} />, color: "from-gray-300/20 to-gray-400/20" },
+        { icon: <Shield size={32} />, color: "from-indigo-300/20 to-indigo-400/20" },
+        { icon: <Zap size={32} />, color: "from-amber-300/20 to-amber-400/20" },
+        { icon: <Coffee size={32} />, color: "from-brown-300/20 to-brown-400/20" },
+        { icon: <Github size={32} />, color: "from-slate-300/20 to-slate-400/20" },
+        { icon: <WifiIcon size={32} />, color: "from-cyan-300/20 to-cyan-400/20" },
+        { icon: <Layers size={32} />, color: "from-pink-300/20 to-pink-400/20" },
     ];
 
+    // Enhanced code terms with more programming concepts
     const codeShapes = [
-        "{ }", "[ ]", "( )", "</>", "/**/", "# ", "$ ", "// ", "def()", "=>", "function()", "import", "class", "const", "let", "var"
+        "{ }", "[ ]", "( )", "</>", "/**/", "# ", "$ ", "// ", "def()", "=>", "function()", "import", "class", "const", "let", "var",
+        "async", "await", "try {...}", "if()", "for()", "while()", ".then()", "useState", "useEffect", "API", "REST", "JSON", "export",
+        "props", "callback", "npm", "yarn", "git", "docker", "jsx", "tsx", "css", "html", "&&", "||", "===", "!==", "+="
     ];
 
     useEffect(() => {
@@ -50,18 +62,61 @@ export default function HeroSection() {
 
         // Calculate positions only on client side
         const calculatePositions = () => {
-            const newIconPositions = Array(10).fill().map(() => ({
-                size: Math.random() * 80 + 40,
-                x: Math.random() * window.innerWidth,
-                y: Math.random() * window.innerHeight,
-                icon: techIcons[Math.floor(Math.random() * techIcons.length)]
-            }));
-
-            const newCodePositions = Array(15).fill().map(() => ({
-                x: Math.random() * window.innerWidth,
-                y: Math.random() * window.innerHeight,
-                text: codeShapes[Math.floor(Math.random() * codeShapes.length)]
-            }));
+            // Create a grid to ensure better distribution
+            const gridCellWidth = window.innerWidth / 6;
+            const gridCellHeight = window.innerHeight / 6;
+            
+            const grid = Array(6).fill().map(() => Array(6).fill(false));
+            const newIconPositions = [];
+            const newCodePositions = [];
+            
+            // Create a function to get a random position within a grid cell
+            const getRandomPosInCell = (row, col) => {
+                const baseX = col * gridCellWidth;
+                const baseY = row * gridCellHeight;
+                return {
+                    x: baseX + Math.random() * (gridCellWidth * 0.8),
+                    y: baseY + Math.random() * (gridCellHeight * 0.8)
+                };
+            };
+            
+            // Distribute icons (one per grid cell, maximum of 16)
+            let iconCount = 0;
+            for (let i = 0; i < 6 && iconCount < 16; i++) {
+                for (let j = 0; j < 6 && iconCount < 16; j++) {
+                    // Skip some cells randomly to avoid perfect grid layout
+                    if (Math.random() > 0.7) continue;
+                    
+                    const pos = getRandomPosInCell(i, j);
+                    newIconPositions.push({
+                        size: Math.random() * 70 + 50,
+                        x: pos.x,
+                        y: pos.y,
+                        icon: techIcons[Math.floor(Math.random() * techIcons.length)]
+                    });
+                    grid[i][j] = true;
+                    iconCount++;
+                }
+            }
+            
+            // Distribute code terms (in remaining cells, maximum of 20)
+            let codeCount = 0;
+            for (let i = 0; i < 6 && codeCount < 20; i++) {
+                for (let j = 0; j < 6 && codeCount < 20; j++) {
+                    // Skip cells that already have icons
+                    if (grid[i][j]) continue;
+                    // Skip some cells randomly
+                    if (Math.random() > 0.8) continue;
+                    
+                    const pos = getRandomPosInCell(i, j);
+                    newCodePositions.push({
+                        x: pos.x,
+                        y: pos.y,
+                        text: codeShapes[Math.floor(Math.random() * codeShapes.length)]
+                    });
+                    codeCount++;
+                }
+            }
 
             setIconPositions(newIconPositions);
             setCodePositions(newCodePositions);
@@ -90,18 +145,18 @@ export default function HeroSection() {
                         {iconPositions.map((pos, i) => (
                             <motion.div
                                 key={`icon-${i}`}
-                                className={`absolute rounded-lg bg-gradient-to-br ${pos.icon.color} backdrop-blur-sm p-4 flex items-center justify-center text-indigo-600/40`}
+                                className={`absolute rounded-lg bg-gradient-to-br ${pos.icon.color} backdrop-blur-sm p-4 flex items-center justify-center text-indigo-600/70`}
                                 style={{ width: pos.size, height: pos.size }}
                                 initial={{
                                     x: pos.x,
                                     y: pos.y,
-                                    opacity: 0.1 + Math.random() * 0.2,
+                                    opacity: 0.2 + Math.random() * 0.2,
                                     rotate: Math.random() * 30 - 15
                                 }}
                                 animate={{
                                     x: [pos.x, pos.x + (Math.random() * 100 - 50)],
                                     y: [pos.y, pos.y + (Math.random() * 100 - 50)],
-                                    opacity: [0.1, 0.3, 0.1],
+                                    opacity: [0.2, 0.4, 0.2],
                                     rotate: [Math.random() * 30 - 15, Math.random() * 30 - 15]
                                 }}
                                 transition={{
@@ -117,17 +172,17 @@ export default function HeroSection() {
                         {codePositions.map((pos, i) => (
                             <motion.div
                                 key={`code-${i}`}
-                                className="absolute text-lg font-mono text-indigo-600/30"
+                                className="absolute text-lg font-mono text-indigo-600/50"
                                 initial={{
                                     x: pos.x,
                                     y: pos.y,
-                                    opacity: 0.1 + Math.random() * 0.2,
+                                    opacity: 0.3 + Math.random() * 0.2,
                                     scale: 0.8 + Math.random() * 0.5
                                 }}
                                 animate={{
                                     x: [pos.x, pos.x + (Math.random() * 100 - 50)],
                                     y: [pos.y, pos.y + (Math.random() * 100 - 50)],
-                                    opacity: [0.1, 0.25, 0.1],
+                                    opacity: [0.3, 0.45, 0.3],
                                 }}
                                 transition={{
                                     duration: 20 + Math.random() * 20,
@@ -145,7 +200,7 @@ export default function HeroSection() {
                 <div className="container mx-auto px-6 md:px-8 lg:px-12 relative flex items-center justify-center">
                     <div className="flex flex-col lg:flex-row pt-14 lg:pt-6 items-center justify-center gap-12 lg:gap-16 w-full max-w-7xl">
                         <motion.div
-                            className="w-full lg:w-1/2 max-w-xl text-center lg:text-left"
+                            className="w-full lg:w-1/2 max-w-xl text-center lg:text-left p-4"
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8 }}
@@ -185,7 +240,7 @@ export default function HeroSection() {
                                             <div className="p-2 bg-black rounded-lg shadow-inner">
                                                 {spec.icon}
                                             </div>
-                                            <span className="text-xl font-semibold bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-cyan-400">
+                                            <span className="text-xl p-2 font-semibold bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-cyan-400">
                                                 {spec.text}
                                             </span>
                                         </div>
@@ -199,7 +254,7 @@ export default function HeroSection() {
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.8, delay: 0.6 }}
                             >
-                                Don’t just code. Create. Lead. Inspire.
+                                Don't just code. Create. Lead. Inspire.
                                 <br />
                                 Success is not about knowing everything, but about being willing to learn anything.
                             </motion.p>
@@ -237,7 +292,7 @@ export default function HeroSection() {
                             >
                                 <div className="relative w-80 md:w-96 lg:w-[32rem] h-80 md:h-96 lg:h-[32rem] flex items-center justify-center">
                                     <motion.div
-                                        className="absolute z-10 w-56 h-56 md:w-72 md:h-72 lg:w-80 lg:h-80 xl:w-96 xl:h-96 rounded-full overflow-hidden border-4 border-white shadow-xl"
+                                        className="absolute z-10 w-56 h-56 md:w-72 md:h-72 lg:w-80 lg:h-80 xl:w-96 xl:h-96 rounded-full overflow-hidden border-4 border-violet-500 shadow-xl"
                                         initial={{ scale: 0.8, opacity: 0 }}
                                         animate={{ scale: 1, opacity: 1 }}
                                         transition={{ duration: 0.8, delay: 0.7 }}
