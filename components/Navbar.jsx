@@ -8,6 +8,20 @@ export default function Navbar() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
 
+    useEffect(()=>{
+        if(isMenuOpen){
+            document.body.style.overflow = 'hidden';
+        }
+        else{
+            document.body.style.overflow = 'auto';
+        }
+
+        //immediate return
+        return ()=>{
+            document.body.style.overflow = 'auto';
+        };
+    },[isMenuOpen]) // dependency Array
+
     // Handle scroll and intersection observer
     useEffect(() => {
         const handleScroll = () => {
@@ -89,9 +103,9 @@ export default function Navbar() {
                                 whileHover={{ scale: 1.05 }}
                                 transition={{ type: "spring", stiffness: 400, damping: 10 }}
                             >
-                                <span className="text-3xl font-bold bg-gradient-to-r from-blue-400 via-indigo-500 to-purple-600 text-transparent bg-clip-text hover:scale-3d pl-4">
+                                <button onClick={() => scrollToSection('home')} className="text-3xl italic font-extrabold bg-gradient-to-r from-blue-400 via-indigo-500 to-purple-600 text-transparent bg-clip-text hover:scale-3d pl-4">
                                     Jayesh
-                                </span>
+                                </button >
                             </motion.div>
 
                             {/* Desktop navigation */}

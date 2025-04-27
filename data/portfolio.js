@@ -23,7 +23,7 @@ export const contactInfo = {
     {
       id: 2,
       platform: "GitHub",
-      url: "https://github.com/yourusername",
+      url: "https://github.com/Jayesh031",
       icon: "Github" // Lucide icon name
     },
     // {

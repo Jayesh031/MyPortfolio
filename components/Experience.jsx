@@ -3,35 +3,38 @@ import { useState, useEffect } from 'react';
 import { Calendar, Briefcase, ExternalLink } from 'lucide-react';
 
 export default function Experience() {
-  // Experience data with unique IDs
+  // Experience data with unique IDs and company links
   const experienceData = [
     {
       id: "exp-001",
-      role: "Senior Frontend Developer",
-      company: "Tech Innovations",
-      logo: "/main.png",
-      duration: "Jan 2023 - Present",
-      description: "Led the development of responsive web applications using React and modern JavaScript frameworks. Collaborated with designers to implement pixel-perfect UI components and improved site performance by 40%.",
-      skills: ["React", "TypeScript", "Tailwind CSS", "Next.js"]
+      role: "Web Developer",
+      company: "Yeskondo Media Pvt Ltd",
+      logo: "/experience01.png",
+      duration: "Dec 2024 - May 2025",
+      description: "Completed a 6-month internship at Yeskondo Media Pvt Ltd, starting as a React Frontend Developer for the first two months, focusing on building dynamic and responsive user interfaces. Later transitioned into a Web Developer role, working on full website development using React.js, Next.js, Tailwind CSS, PHP, and C-Panel Hosting. Collaborated closely with designers to deliver pixel-perfect UIs and optimized site performance, contributing to a 40% improvement in loading speed and user experience.",
+      skills: ["React.js", "Next.js", "Tailwind CSS",'Java-Script', "PHP","C-Panel Hosting"],
+      companyLink: "https://yeskondomedia.com/"
     },
-    {
-      id: "exp-002",
-      role: "UX/UI Developer",
-      company: "Digital Solutions Inc.",
-      logo: "/api/placeholder/50/50",
-      duration: "Mar 2021 - Dec 2022",
-      description: "Designed and developed user interfaces for enterprise applications. Created reusable component libraries and implemented design systems that improved development efficiency.",
-      skills: ["UI Design", "Vue.js", "SCSS", "Figma"]
-    },
-    {
-      id: "exp-003",
-      role: "Web Development Intern",
-      company: "Creative Studio",
-      logo: "/api/placeholder/50/50",
-      duration: "Jun 2020 - Feb 2021",
-      description: "Assisted in developing websites for small businesses. Gained hands-on experience with frontend technologies and responsive design principles.",
-      skills: ["HTML5", "CSS3", "JavaScript", "Bootstrap"]
-    }
+    // {
+    //   id: "exp-002",
+    //   role: "UX/UI Developer",
+    //   company: "Digital Solutions Inc.",
+    //   logo: "/api/placeholder/50/50",
+    //   duration: "Mar 2021 - Dec 2022",
+    //   description: "Designed and developed user interfaces for enterprise applications. Created reusable component libraries and implemented design systems that improved development efficiency.",
+    //   skills: ["UI Design", "Vue.js", "SCSS", "Figma"],
+    //   companyLink: "https://digitalsolutions.example.com"
+    // },
+    // {
+    //   id: "exp-003",
+    //   role: "Web Development Intern",
+    //   company: "Creative Studio",
+    //   logo: "/api/placeholder/50/50",
+    //   duration: "Jun 2020 - Feb 2021",
+    //   description: "Assisted in developing websites for small businesses. Gained hands-on experience with frontend technologies and responsive design principles.",
+    //   skills: ["HTML5", "CSS3", "JavaScript", "Bootstrap"],
+    //   companyLink: "https://creativestudio.example.com"
+    // }
   ];
   
   const [activeExperience, setActiveExperience] = useState(experienceData[0].id);
@@ -144,12 +147,17 @@ export default function Experience() {
                     </div>
                   </div>
                   
-                  {/* Company link button */}
+                  {/* Company link button - Using the appropriate link from the active experience */}
                   <div className="mt-8 flex justify-end">
-                    <button className="flex items-center gap-2 bg-gray-100 hover:bg-gray-200 text-blue-600 border border-gray-200 px-6 py-3 rounded-lg transition-all duration-300 font-medium">
+                    <a 
+                      href={experienceData.find(exp => exp.id === activeExperience).companyLink} 
+                      className="flex items-center gap-2 bg-gray-100 hover:bg-gray-200 text-blue-600 border border-gray-200 px-6 py-3 rounded-lg transition-all duration-300 font-medium"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       <span>Visit Company</span>
                       <ExternalLink size={16} />
-                    </button>
+                    </a>
                   </div>
                 </div>
               </div>

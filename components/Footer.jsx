@@ -21,7 +21,7 @@ export default function Footer() {
             </div>
 
             {/* New curved wave divider */}
-            
+
 
             {/* Main content */}
             <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 py-8 sm:py-12 border-t-4 border-blue-400">
@@ -54,10 +54,14 @@ export default function Footer() {
 
                         {/* Social links */}
                         <div className="mt-6 sm:mt-8 flex space-x-4">
-                            <a href="#" className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-blue-600 text-white shadow-lg transition-all hover:bg-violet-500 hover:scale-110">
+                            <a href="https://github.com/Jayesh031"
+                                target='_blank'
+                                className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-blue-600 text-white shadow-lg transition-all hover:bg-violet-500 hover:scale-110">
                                 <Github className="h-4 w-4 sm:h-5 sm:w-5" />
                             </a>
-                            <a href="#" className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-blue-600 text-white shadow-lg transition-all hover:bg-violet-500 hover:scale-110">
+                            <a href="#"
+                                target='_blank'
+                                className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-blue-600 text-white shadow-lg transition-all hover:bg-violet-500 hover:scale-110">
                                 <Linkedin className="h-4 w-4 sm:h-5 sm:w-5" />
                             </a>
                         </div>
@@ -70,7 +74,7 @@ export default function Footer() {
                             <div>
                                 <h3 className="text-base sm:text-lg font-bold text-gray-900">Navigation</h3>
                                 <ul className="mt-3 sm:mt-4 space-y-2 sm:space-y-3">
-                                    {['Home','About', 'Projects', 'Testimonials',  'Contact'].map((item) => (
+                                    {['Home', 'About', 'Projects', 'Testimonials', 'Contact'].map((item) => (
                                         <li key={item}>
                                             <a href="#" className="group flex items-center text-sm sm:text-base text-gray-600 transition-all hover:text-blue-600">
                                                 <ChevronRight className="mr-1 sm:mr-2 h-3 w-3 sm:h-4 sm:w-4 text-blue-400 group-hover:text-blue-600" />

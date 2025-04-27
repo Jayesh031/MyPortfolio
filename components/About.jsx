@@ -8,31 +8,31 @@ const About = () => {
   const education = [
     {
       id: 1,
-      institution: "Elementary School",
-      degree: "Primary Education",
-      years: "2008 - 2014",
-      description: "Completed my primary education with excellence in mathematics and science."
+      institution: "Sacred Heart Convent High School",
+      degree: "SSC",
+      years: "2016 - 2020",
+      description: 'Awarded Master Sacred Heart in year 2020. Designated as a Head boy for representing the School.'
     },
     {
       id: 2,
-      institution: "High School",
-      degree: "Secondary Education",
-      years: "2014 - 2018",
-      description: "Graduated with honors, focusing on computer science and digital media."
+      institution: "Mathoshree Higher Secondary College",
+      degree: "HSC",
+      years: "2020 - 2022",
+      description: "Graduated in Science with Percentage: 74.80 percent"
     },
     {
       id: 3,
-      institution: "University",
-      degree: "Bachelor's Degree in Computer Science",
-      years: "2018 - 2022",
-      description: "Specialized in web development and UI/UX design. Completed several notable projects and internships with leading tech companies."
+      institution: "SNJB’s Late Sau. K.B.J. College of Engineering",
+      degree: "Bachelor's Degree in Computer Engineering",
+      years: "2022 - 2026",
+      description: "Pursuing a Bachelor's Degree in Computer Engineering with a strong focus on programming, data structures, web development, artificial intelligence, and emerging technologies."
     },
     {
       id: 4,
-      institution: "Online Certifications",
-      degree: "Various Professional Certifications",
-      years: "2022 - Present",
-      description: "Continued education through professional development in advanced web technologies and design systems."
+      institution: "AI Adventure",
+      degree: "Gen AI Certification",
+      years: "Jan 2025 - Present",
+      description: "Pursuing online certifications in Generative AI, Data Science, and Data Analysis to build strong skills in AI development, data-driven insights, and advanced analytics."
     }
   ];
 
@@ -182,13 +182,13 @@ const About = () => {
               variants={journeyItemVariants}
             >
               <p className="text-black leading-relaxed mb-4 text-sm md:text-base">
-                Hello! I'm a passionate web developer and designer with a love for creating intuitive, dynamic user experiences. My journey in tech began during my high school years when I built my first website, and I've been hooked ever since.
+              I am a passionate Computer Engineer with strong skills in C, C++, Java, Python, and database technologies like Oracle and MySQL (SQL/PL-SQL). Along with a solid foundation in programming and DBMS/RDBMS, I have practical experience in Data Science, Machine Learning, and Power BI, which has enhanced my ability to analyze and solve complex problems.
               </p>
               <p className="text-black leading-relaxed mb-4 text-sm md:text-base">
-                With a formal education in Computer Science and years of practical experience, I've developed a unique approach that blends technical expertise with creative design thinking. I believe that great digital products should not only function flawlessly but also connect emotionally with users.
+              My expertise also extends to full-stack web development, with hands-on skills in HTML, CSS, JavaScript, React.js, Next.js, Node.js, Express.js, MongoDB, and Tailwind CSS. I enjoy working with modern AI tools and prompt engineering, continuously experimenting with new technologies to create smarter and more efficient solutions.
               </p>
               <p className="text-black leading-relaxed text-sm md:text-base">
-                Throughout my career, I've worked on projects ranging from small business websites to complex web applications. Each project has taught me valuable lessons about problem-solving, user-centered design, and the importance of continuous learning in this ever-evolving field.
+              Currently, I am focused on becoming a Gen AI Engineer, combining my passion for innovation with emerging AI advancements. I am committed to learning, growing, and building impactful solutions that drive meaningful change in the world of technology.
               </p>
             </motion.div>
 
@@ -282,7 +282,7 @@ const About = () => {
                 </div>
                 
                 {/* Content with enhanced animation and styling */}
-                <div className={`w-5/12 ${index % 2 === 0 ? 'pr-8 text-right' : 'pl-8 text-left'}`}>
+                <div className={`w-5/12 z-10 ${index % 2 === 0 ? 'pr-8 text-right' : 'pl-8 text-left'}`}>
                   <motion.div 
                     className="bg-white rounded-xl shadow-lg p-5 hover:shadow-xl transition-all duration-300 border-l-4 border-sky-500"
                     whileHover={{ 
@@ -293,8 +293,8 @@ const About = () => {
                   >
                     <div className="flex flex-col items-start ">
                       <span className="inline-block px-3 py-1 text-xs font-medium text-white bg-gradient-to-r from-sky-500 to-indigo-600 rounded-full mb-2">{item.years}</span>
-                      <h3 className="text-lg font-bold text-gray-800">{item.institution}</h3>
-                      <h4 className="text-md font-medium text-violet-700 mb-2">{item.degree}</h4>
+                      <h3 className="font-bold text-gray-800">{item.institution}</h3>
+                      <h4 className="text-md font-medium text-sky-700 mb-2">{item.degree}</h4>
                       <p className="text-gray-600 text-sm text-left">{item.description}</p>
                     </div>
                   </motion.div>
