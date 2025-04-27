@@ -1,261 +1,294 @@
-'use client'
-import { useState } from 'react';
-import { contactInfo, personalInfo } from '../data/portfolio';
-import * as LucideIcons from 'lucide-react';
+"use client"
+import { useState } from "react"
+import { contactInfo, personalInfo } from "../data/portfolio"
+import * as LucideIcons from "lucide-react"
 
 const Contact = () => {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: ''
-  });
-  const [errors, setErrors] = useState({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitMessage, setSubmitMessage] = useState({ type: '', message: '' });
+    name: "",
+    email: "",
+    message: "",
+  })
+  const [errors, setErrors] = useState({})
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitMessage, setSubmitMessage] = useState({ type: "", message: "" })
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    const { name, value } = e.target
+    setFormData((prev) => ({ ...prev, [name]: value }))
     // Clear error when user starts typing
     if (errors[name]) {
-      setErrors(prev => ({ ...prev, [name]: null }));
+      setErrors((prev) => ({ ...prev, [name]: null }))
     }
-  };
+  }
 
   const validateForm = () => {
-    const newErrors = {};
-    if (!formData.name.trim()) newErrors.name = 'Name is required';
+    const newErrors = {}
+    if (!formData.name.trim()) newErrors.name = "Name is required"
 
     if (!formData.email.trim()) {
-      newErrors.email = 'Email is required';
+      newErrors.email = "Email is required"
     } else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(formData.email)) {
-      newErrors.email = 'Invalid email address';
+      newErrors.email = "Invalid email address"
     }
 
     if (!formData.message.trim()) {
-      newErrors.message = 'Message is required';
+      newErrors.message = "Message is required"
     } else if (formData.message.trim().length < 10) {
-      newErrors.message = 'Message should be at least 10 characters';
+      newErrors.message = "Message should be at least 10 characters"
     }
 
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
+    setErrors(newErrors)
+    return Object.keys(newErrors).length === 0
+  }
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
+    e.preventDefault()
 
-    if (!validateForm()) return;
+    if (!validateForm()) return
 
-    setIsSubmitting(true);
-    try {
-      // Replace 'YOUR_WEB3FORMS_ACCESS_KEY' with your actual Web3Forms access key
-      const formData = new FormData(e.target);
-      formData.append('access_key', 'e925732e-9490-455e-aa97-b112f863752a');
-      
-      // const response = await fetch('https://api.web3forms.com/submit', {
-      //   method: 'POST',
-      //   body: formData
-      // });
-
-      const response = await fetch('/api/submit', {  // Use relative path to your Next.js API route
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData)
-      })
-
-      const data = await response.json();
-
-      if (data.success) {
-        setSubmitMessage({
-          type: 'success',
-          message: 'Thank you for reaching out. I\'ll get back to you soon!'
-        });
-        // Reset form
-        setFormData({ name: '', email: '', message: '' });
-      } else {
-        throw new Error(data.message || 'Failed to send message');
-      }
-    } catch (error) {
+    setIsSubmitting(true)
+    
+    // Simulate form submission with a timeout
+    setTimeout(() => {
       setSubmitMessage({
-        type: 'error',
-        message: 'Could not send your message. Please try again later.'
-      });
-    } finally {
-      setIsSubmitting(false);
+        type: "success",
+        message: "Thank you for reaching out. I'll get back to you soon!",
+      })
+      
+      // Reset form
+      setFormData({ name: "", email: "", message: "" })
+      setIsSubmitting(false)
+      
       // Auto-hide message after 5 seconds
       setTimeout(() => {
-        setSubmitMessage({ type: '', message: '' });
-      }, 5000);
-    }
-  };
+        setSubmitMessage({ type: "", message: "" })
+      }, 5000)
+    }, 1000) // 1 second delay to simulate sending
+  }
 
   // Dynamic icon rendering function
   const IconComponent = (iconName, size = 24) => {
-    const Icon = LucideIcons[iconName];
-    return Icon ? <Icon size={size} /> : null;
-  };
+    const Icon = LucideIcons[iconName]
+    return Icon ? <Icon size={size} /> : null
+  }
 
   // Get the EmailIcon component
-  const EmailIcon = LucideIcons[contactInfo.emailIcon];
+  const EmailIcon = LucideIcons[contactInfo.emailIcon]
 
   // Get the LocationIcon component
-  const LocationIcon = LucideIcons[contactInfo.locationIcon];
+  const LocationIcon = LucideIcons[contactInfo.locationIcon]
 
   // Get the DownloadIcon component
-  const DownloadIcon = LucideIcons[personalInfo.downloadIcon];
+  const DownloadIcon = LucideIcons[personalInfo.downloadIcon]
 
   return (
-    <section id="contact" className="py-10 md:py-10 bg-gradient-to-br from-white to-blue-50">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 relative inline-block">
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-500 to-purple-600">
-              Get In Touch
-            </span>
+    <section id="contact" className="py-12 sm:py-12 relative overflow-hidden bg-gradient-to-b from-white to-blue-50">
+      {/* Background decorative elements */}
+      <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0 opacity-30">
+        <div className="absolute -top-24 -left-24 w-96 h-96 bg-purple-300 rounded-full filter blur-3xl opacity-20"></div>
+        <div className="absolute top-1/2 -right-24 w-96 h-96 bg-blue-300 rounded-full filter blur-3xl opacity-20"></div>
+        <div className="absolute -bottom-24 left-1/3 w-96 h-96 bg-violet-300 rounded-full filter blur-3xl opacity-20"></div>
+      </div>
+
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
+        <div className="text-center mb-12 sm:mb-16">
+          <h2 className="text-3xl text-center md:text-4xl font-bold bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent mb-2 md:mb-6 p-2">
+            Let's Work Together
           </h2>
-          <div className="w-28 md:w-24 h-1 bg-gradient-to-r from-purple-600 via-violet-500 to-blue-600 mx-auto mb-6 md:mb-4 rounded"></div>
-          <p className="text-lg max-w-2xl mx-auto text-gray-600">
-            Have a project in mind or want to discuss potential opportunities? Feel free to reach out!
+          <div className="w-24 h-1.5 bg-gradient-to-r from-blue-500 via-violet-500 to-purple-500 mx-auto mb-6 sm:mb-8 rounded-full"></div>
+          <p className="text-base sm:text-lg max-w-2xl mx-auto text-slate-600 leading-relaxed">
+            Have a project in mind or want to discuss potential opportunities? I'm always open to new ideas and
+            collaborations.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-12 items-center md:px-8 px-2">
-          <div className="bg-white rounded-xl shadow-lg p-8 transform transition hover:shadow-xl">
-            <form onSubmit={handleSubmit} className="space-y-6">
+        <div className="grid md:grid-cols-5 gap-6 sm:gap-8 items-start max-w-6xl mx-auto">
+          {/* Contact Form - Takes 3 columns on desktop */}
+          <div className="md:col-span-3 bg-white rounded-2xl shadow-xl p-5 sm:p-8 backdrop-blur-sm bg-opacity-80 border border-slate-100 transform transition-all duration-300 hover:shadow-2xl hover:-translate-y-1">
+            <h3 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 bg-gradient-to-r from-blue-500 via-indigo-600 to-purple-600 text-transparent bg-clip-text">Send a Message</h3>
+
+            <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
               {submitMessage.message && (
-                <div className={`p-4 rounded-lg ${submitMessage.type === 'success'
-                    ? 'bg-green-50 text-green-600 border border-green-200'
-                    : 'bg-red-50 text-red-600 border border-red-200'
-                  }`}>
+                <div
+                  className={`p-3 sm:p-4 rounded-xl ${
+                    submitMessage.type === "success"
+                      ? "bg-teal-50 text-teal-400 border border-teal-200"
+                      : "bg-red-50 text-red-600 border border-red-200"
+                  } animate-fade-in`}
+                >
                   {submitMessage.message}
                 </div>
               )}
 
-              {/* Hidden fields for Web3Forms */}
-              <input type="hidden" name="subject" value="New Contact Form Submission" />
-              <input type="hidden" name="from_name" value="Portfolio Contact Form" />
-              <input type="hidden" name="redirect" value="false" />
-
-              <div>
-                <label htmlFor="name" className="block mb-2 font-medium text-gray-700">Name</label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  className={`w-full px-4 py-3 border ${errors.name ? 'border-red-500' : 'border-gray-300'} rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400`}
-                  placeholder="Your Name"
-                />
-                {errors.name && (
-                  <p className="mt-1 text-red-500 text-sm">{errors.name}</p>
-                )}
+              <div className="group">
+                <label
+                  htmlFor="name"
+                  className="block mb-2 font-medium text-slate-700 group-focus-within:text-violet-600 transition-colors"
+                >
+                  Name
+                </label>
+                <div className="relative">
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    className={`w-full px-4 sm:px-5 py-3 sm:py-4 border ${errors.name ? "border-red-300" : "border-slate-200"} rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-violet-500 transition-all bg-slate-50/50`}
+                    placeholder="Your Name"
+                  />
+                  {errors.name && (
+                    <p className="mt-1.5 text-red-500 text-sm flex items-center">
+                      <LucideIcons.AlertCircle size={14} className="mr-1" /> {errors.name}
+                    </p>
+                  )}
+                </div>
               </div>
 
-              <div>
-                <label htmlFor="email" className="block mb-2 font-medium text-gray-700">Email</label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  className={`w-full px-4 py-3 border ${errors.email ? 'border-red-500' : 'border-gray-300'} rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400`}
-                  placeholder="your.email@example.com"
-                />
-                {errors.email && (
-                  <p className="mt-1 text-red-500 text-sm">{errors.email}</p>
-                )}
+              <div className="group">
+                <label
+                  htmlFor="email"
+                  className="block mb-2 font-medium text-slate-700 group-focus-within:text-violet-600 transition-colors"
+                >
+                  Email
+                </label>
+                <div className="relative">
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    className={`w-full px-4 sm:px-5 py-3 sm:py-4 border ${errors.email ? "border-red-300" : "border-slate-200"} rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-violet-500 transition-all bg-slate-50/50`}
+                    placeholder="your.email@example.com"
+                  />
+                  {errors.email && (
+                    <p className="mt-1.5 text-red-500 text-sm flex items-center">
+                      <LucideIcons.AlertCircle size={14} className="mr-1" /> {errors.email}
+                    </p>
+                  )}
+                </div>
               </div>
 
-              <div>
-                <label htmlFor="message" className="block mb-2 font-medium text-gray-700">Message</label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  rows={5}
-                  className={`w-full px-4 py-3 border ${errors.message ? 'border-red-500' : 'border-gray-300'} resize-none h-[150px] rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400`}
-                  placeholder="What would you like to discuss?"
-                ></textarea>
-                {errors.message && (
-                  <p className="mt-1 text-red-500 text-sm">{errors.message}</p>
-                )}
+              <div className="group">
+                <label
+                  htmlFor="message"
+                  className="block mb-2 font-medium text-slate-700 group-focus-within:text-violet-600 transition-colors"
+                >
+                  Message
+                </label>
+                <div className="relative">
+                  <textarea
+                    id="message"
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    rows={5}
+                    className={`w-full px-4 sm:px-5 py-3 sm:py-4 border ${errors.message ? "border-red-300" : "border-slate-200"} resize-none h-[100px] sm:h-[130px] rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-violet-500 transition-all bg-slate-50/50`}
+                    placeholder="What would you like to discuss?"
+                  ></textarea>
+                  {errors.message && (
+                    <p className="mt-1.5 text-red-500 text-sm flex items-center">
+                      <LucideIcons.AlertCircle size={14} className="mr-1" /> {errors.message}
+                    </p>
+                  )}
+                </div>
               </div>
 
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className={`bg-gradient-to-r from-sky-500 to-indigo-600 text-white px-8 py-3 rounded-lg font-medium transition transform hover:translate-y-[-2px] hover:shadow-lg w-full ${isSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`}
+                className={`w-full px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-semibold text-white transition-all duration-300 relative overflow-hidden group ${isSubmitting ? "opacity-70 cursor-not-allowed" : ""}`}
               >
-                {isSubmitting ? 'Sending...' : 'Send Message'}
+                <span className="absolute inset-0 w-full h-full transition-all duration-300 bg-gradient-to-r from-sky-500 to-indigo-600 group-hover:scale-110"></span>
+                <span className="relative flex items-center justify-center gap-2">
+                  {isSubmitting ? (
+                    <>
+                      <LucideIcons.Loader2 size={18} className="animate-spin" /> Sending...
+                    </>
+                  ) : (
+                    <>
+                      <LucideIcons.Send size={18} /> Send Message
+                    </>
+                  )}
+                </span>
               </button>
             </form>
           </div>
 
-          <div className="space-y-8">
-            <div className="bg-white rounded-xl shadow-md p-6 flex items-start transform transition hover:shadow-lg">
-              <div className="text-blue-500 mr-6">
-                {EmailIcon && <EmailIcon size={28} />}
-              </div>
-              <div>
-                <h3 className="text-xl font-semibold mb-2">Email</h3>
-                <p className="text-gray-600">
+          {/* Contact Info - Takes 2 columns on desktop */}
+          <div className="md:col-span-2 space-y-6">
+            <div className="bg-white rounded-2xl shadow-lg p-5 sm:p-8 backdrop-blur-sm bg-opacity-80 border border-slate-100 transform transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+              <div className="flex items-start">
+                <div className="bg-gradient-to-br from-blue-500 to-violet-500 text-white p-3 rounded-xl mr-4 sm:mr-5 shrink-0">
+                  {EmailIcon && <EmailIcon size={24} />}
+                </div>
+                <div>
+                  <h3 className="text-lg sm:text-xl font-bold mb-1 sm:mb-2 text-slate-800">Email</h3>
                   <a
                     href={`https://mail.google.com/mail/?view=cm&fs=1&to=${contactInfo.email}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-purple-600 transition-colors"
+                    className="text-slate-600 hover:text-violet-600 transition-colors inline-flex items-center group text-sm sm:text-base break-all"
                   >
-                    {contactInfo.email}
+                    <span>{contactInfo.email}</span>
+                    <LucideIcons.ExternalLink
+                      size={14}
+                      className="ml-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                    />
                   </a>
-                </p>
+                </div>
               </div>
             </div>
 
-            <div className="bg-white rounded-xl shadow-md p-6 flex items-start transform transition hover:shadow-lg">
-              <div className="text-blue-500 mr-6">
-                {LocationIcon && <LocationIcon size={28} />}
-              </div>
-              <div>
-                <h3 className="text-xl font-semibold mb-2">Location</h3>
-                <p className="text-gray-600">{contactInfo.location}</p>
+            <div className="bg-white rounded-2xl shadow-lg p-5 sm:p-8 backdrop-blur-sm bg-opacity-80 border border-slate-100 transform transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+              <div className="flex items-start">
+                <div className="bg-gradient-to-br from-violet-500 to-purple-500 text-white p-3 rounded-xl mr-4 sm:mr-5 shrink-0">
+                  {LocationIcon && <LocationIcon size={24} />}
+                </div>
+                <div>
+                  <h3 className="text-lg sm:text-xl font-bold mb-1 sm:mb-2 text-slate-800">Location</h3>
+                  <p className="text-slate-600 text-sm sm:text-base">{contactInfo.location}</p>
+                  <p className="text-xs sm:text-sm text-slate-500 mt-1">Available for remote work worldwide</p>
+                </div>
               </div>
             </div>
 
-            <div className="bg-white rounded-xl shadow-md p-6 transform transition hover:shadow-lg">
-              <h3 className="text-xl font-semibold mb-4">Connect With Me</h3>
-              <div className="flex gap-4">
+            <div className="bg-white rounded-2xl shadow-lg p-5 sm:p-8 backdrop-blur-sm bg-opacity-80 border border-slate-100 transform transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+              <h3 className="text-lg sm:text-xl font-bold mb-4 sm:mb-5 text-slate-800">Connect With Me</h3>
+
+              <div className="grid grid-cols-4 gap-2 sm:gap-3 mb-5 sm:mb-6">
                 {contactInfo.socials.map((social) => {
-                  const SocialIcon = LucideIcons[social.icon];
+                  const SocialIcon = LucideIcons[social.icon]
                   return (
                     <a
                       key={social.id}
                       href={social.url}
-                      className="bg-blue-50 h-12 w-12 rounded-full flex items-center justify-center text-gray-600 hover:text-purple-600 hover:bg-purple-50 transition-colors"
+                      className="aspect-square rounded-xl flex items-center justify-center bg-slate-100 text-slate-600 hover:text-white transition-all duration-300 group relative overflow-hidden"
                       aria-label={social.platform}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {SocialIcon && <SocialIcon size={20} />}
+                      <span className="absolute inset-0 w-full h-full transition-all duration-300 opacity-0 group-hover:opacity-100 bg-gradient-to-br from-blue-500 via-violet-500 to-purple-500 transform group-hover:scale-100 scale-0"></span>
+                      {SocialIcon && <SocialIcon size={20} className="relative z-10 h-6 w-6" />}
                     </a>
-                  );
+                  )
                 })}
               </div>
 
-              <div className="mt-6">
+              <div className="mt-4">
                 <a
                   href={personalInfo.resumeUrl}
                   download
-                  className="border-2 border-blue-500 text-blue-500 hover:bg-blue-500 hover:text-white px-6 py-2 rounded-lg font-medium transition-colors inline-flex items-center gap-2"
+                  className="w-full py-3 rounded-xl font-medium transition-all duration-300 inline-flex items-center justify-center gap-2 relative overflow-hidden group"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {DownloadIcon && <DownloadIcon size={18} />} Download Resume
+                  <span className="absolute inset-0 w-full h-full transition-all duration-300 border-2 border-violet-500 rounded-xl group-hover:bg-gradient-to-r from-sky-500 to-indigo-600"></span>
+                  <span className="relative flex items-center justify-center gap-2 text-violet-600 group-hover:text-white transition-colors">
+                    {DownloadIcon && <DownloadIcon size={18} />} Download Resume
+                  </span>
                 </a>
               </div>
             </div>
@@ -263,7 +296,7 @@ const Contact = () => {
         </div>
       </div>
     </section>
-  );
-};
+  )
+}
 
-export default Contact;
+export default Contact

@@ -26,17 +26,17 @@ export const contactInfo = {
       url: "https://github.com/yourusername",
       icon: "Github" // Lucide icon name
     },
-    {
-      id: 3,
-      platform: "Twitter",
-      url: "https://twitter.com/yourusername",
-      icon: "Twitter" // Lucide icon name
-    },
-    {
-      id: 4,
-      platform: "Instagram",
-      url: "https://instagram.com/yourusername",
-      icon: "Instagram" // Lucide icon name
-    }
+    // {
+    //   id: 3,
+    //   platform: "Twitter",
+    //   url: "https://twitter.com/yourusername",
+    //   icon: "Twitter" // Lucide icon name
+    // },
+    // {
+    //   id: 4,
+    //   platform: "Instagram",
+    //   url: "https://instagram.com/yourusername",
+    //   icon: "Instagram" // Lucide icon name
+    // }
   ]
 };

@@ -12,14 +12,13 @@ export default function HeroSection() {
     const [codePositions, setCodePositions] = useState([]);
 
     const specializations = [
-        { text: "Web Development", icon: <Globe className="text-indigo-500" /> },
+        { text: "MERN Stack Development", icon: <Globe className="text-indigo-500" /> },
         { text: "UI/UX Design", icon: <Palette className="text-pink-500" /> },
         { text: "Data Analysis", icon: <BarChart className="text-blue-500" /> },
-        { text: "Full Stack Development", icon: <Code className="text-emerald-500" /> },
+        { text: "C++, Python, Java", icon: <Code className="text-emerald-500" /> },
         { text: "Database Management", icon: <Database className="text-amber-500" /> },
-        { text: "Frontend Development", icon: <Monitor className="text-purple-500" /> },
         { text: "Data Visualization", icon: <LineChart className="text-red-500" /> },
-        { text: "System Architecture", icon: <Cpu className="text-teal-500" /> },
+        { text: "Machine Learning", icon: <Cpu className="text-teal-500" /> },
     ];
 
     const domains = [
@@ -65,11 +64,11 @@ export default function HeroSection() {
             // Create a grid to ensure better distribution
             const gridCellWidth = window.innerWidth / 6;
             const gridCellHeight = window.innerHeight / 6;
-            
+
             const grid = Array(6).fill().map(() => Array(6).fill(false));
             const newIconPositions = [];
             const newCodePositions = [];
-            
+
             // Create a function to get a random position within a grid cell
             const getRandomPosInCell = (row, col) => {
                 const baseX = col * gridCellWidth;
@@ -79,14 +78,14 @@ export default function HeroSection() {
                     y: baseY + Math.random() * (gridCellHeight * 0.8)
                 };
             };
-            
+
             // Distribute icons (one per grid cell, maximum of 16)
             let iconCount = 0;
             for (let i = 0; i < 6 && iconCount < 16; i++) {
                 for (let j = 0; j < 6 && iconCount < 16; j++) {
                     // Skip some cells randomly to avoid perfect grid layout
                     if (Math.random() > 0.7) continue;
-                    
+
                     const pos = getRandomPosInCell(i, j);
                     newIconPositions.push({
                         size: Math.random() * 70 + 50,
@@ -98,7 +97,7 @@ export default function HeroSection() {
                     iconCount++;
                 }
             }
-            
+
             // Distribute code terms (in remaining cells, maximum of 20)
             let codeCount = 0;
             for (let i = 0; i < 6 && codeCount < 20; i++) {
@@ -107,7 +106,7 @@ export default function HeroSection() {
                     if (grid[i][j]) continue;
                     // Skip some cells randomly
                     if (Math.random() > 0.8) continue;
-                    
+
                     const pos = getRandomPosInCell(i, j);
                     newCodePositions.push({
                         x: pos.x,
@@ -135,6 +134,16 @@ export default function HeroSection() {
 
         return () => clearInterval(interval);
     }, []);
+
+    const scrollToSection = (id) => {
+        const element = document.getElementById(id);
+        if (element) {
+            window.scrollTo({
+                top: element.offsetTop - 80,
+                behavior: 'smooth'
+            });
+        }
+    };
 
     return (
         <>
@@ -206,7 +215,7 @@ export default function HeroSection() {
                             transition={{ duration: 0.8 }}
                         >
                             <motion.h1
-                                className="text-4xl md:text-5xl lg:text-6xl font-bold text-indigo-900 mb-6"
+                                className="text-4xl md:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-blue-400 via-violet-500 to-purple-500 text-transparent bg-clip-text mb-6"
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.8, delay: 0.2 }}
@@ -232,7 +241,7 @@ export default function HeroSection() {
                                     {specializations.map((spec, index) => (
                                         <div
                                             key={index}
-                                            className={`absolute flex items-center justify-center md:justify-start gap-3 w-full transition-all duration-500 ease-in-out ${index === currentIndex
+                                            className={`absolute flex items-center justify-center md:justify-center gap-3 w-full transition-all duration-500 ease-in-out ${index === currentIndex
                                                 ? "top-0 opacity-100 translate-y-0"
                                                 : "top-full opacity-0 -translate-y-4"
                                                 }`}
@@ -249,13 +258,13 @@ export default function HeroSection() {
                             </motion.div>
 
                             <motion.p
-                                className="text-indigo-700/80 mb-10 text-lg"
+                                className="text-fuchsia-600 mb-10 text-xl"
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.8, delay: 0.6 }}
                             >
-                                Don't just code. Create. Lead. Inspire.
-                                <br />
+                                {/* Don't just code. Create. Lead. Inspire.
+                                <br /> */}
                                 Success is not about knowing everything, but about being willing to learn anything.
                             </motion.p>
 
@@ -266,6 +275,7 @@ export default function HeroSection() {
                                 transition={{ duration: 0.8, delay: 0.8 }}
                             >
                                 <motion.button
+                                    onClick={() => scrollToSection('projects')}
                                     className="px-6 py-3 bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-medium rounded-lg shadow-lg hover:shadow-indigo-500/30 transition-all hover:-translate-y-1"
                                     whileHover={{ scale: 1.05 }}
                                     whileTap={{ scale: 0.95 }}
@@ -273,6 +283,7 @@ export default function HeroSection() {
                                     View My Work
                                 </motion.button>
                                 <motion.button
+                                    onClick={() => scrollToSection('contact')}
                                     className="px-6 py-3 bg-white/80 backdrop-blur-sm border border-sky-400 text-indigo-600 font-medium rounded-lg shadow-lg hover:bg-sky-50 transition-all hover:-translate-y-1"
                                     whileHover={{ scale: 1.05 }}
                                     whileTap={{ scale: 0.95 }}

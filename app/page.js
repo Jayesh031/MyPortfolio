@@ -1,9 +1,11 @@
 import About from '@/components/About'
 import Contact from '@/components/Contact'
 import Experience from '@/components/Experience'
+import Footer from '@/components/Footer'
 import HeroSection from '@/components/HeroSection'
 import Navbar from '@/components/Navbar'
 import Projects from '@/components/Projects'
+import Skills from '@/components/Skills'
 import Testimonial from '@/components/Testimonial'
 import React from 'react'
 
@@ -17,6 +19,9 @@ const page = () => {
       <section id='about'>
         <About/>
       </section>
+      <section id='skills'>
+        <Skills/>
+      </section>
       <section id='experience'>
         <Experience/>
       </section>
@@ -29,6 +34,7 @@ const page = () => {
       <section>
         <Contact/>
       </section>
+      <Footer/>
     </>
   )
 }
